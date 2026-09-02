@@ -1,378 +1,515 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<title>আমার হৃদয়ের স্বপ্ন</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>মাদ্রাসা হিসাব ব্যবস্থাপনা</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap');
+:root{--g:#08783b;--g2:#0ca451;--bg:#f3f7f5;--card:#fff;--line:#e1e9e4;--red:#df3035;--blue:#287ddd;--orange:#f28b19;--text:#26362f;--muted:#748078;--shadow:0 8px 25px rgba(15,61,39,.08)}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:'Noto Sans Bengali','Hind Siliguri','Kalpurush','SolaimanLipi','Vrinda',Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}button,input,select,textarea{font:inherit}button{cursor:pointer}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#eaf8ef,#f7faf8)}.login{width:min(410px,100%);background:#fff;padding:30px;border-radius:22px;box-shadow:0 18px 45px rgba(0,0,0,.12);text-align:center}.login .logo{font-size:44px}.login h2{color:#075f31;margin:7px 0}.login p{font-size:13px;color:#78847e}.login input{width:100%;padding:13px;border:1px solid #d3ded8;border-radius:11px;margin:8px 0}.login input:focus{outline:none;border-color:#0b944b;box-shadow:0 0 0 3px rgba(11,148,75,.10)}.login button{width:100%;padding:13px;background:var(--g);border:0;color:#fff;border-radius:11px;font-weight:700}.err{display:none;color:#b3262d;background:#fff0f0;border:1px solid #f2c6c8;padding:9px;border-radius:9px;margin-top:8px}.err.show{display:block}
+#app{display:none}.top{height:58px;background:linear-gradient(135deg,#075a2d,#0b9047);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:1000;box-shadow:0 4px 18px rgba(0,0,0,.14)}.top-left{display:flex;align-items:center;gap:9px}.menu{width:42px;height:42px;border:0;border-radius:12px;background:rgba(255,255,255,.13);color:#fff;font-size:23px}.mini-brand{font-weight:700}.clock{font-size:12px}.user{background:rgba(255,255,255,.12);padding:7px 10px;border-radius:18px;font-size:12px}
+.sidebar{position:fixed;z-index:1300;top:0;left:0;bottom:0;width:285px;background:#fff;transform:translateX(-105%);transition:.25s;box-shadow:10px 0 35px rgba(0,0,0,.18);overflow:auto}.sidebar.open{transform:translateX(0)}.sidehead{background:linear-gradient(135deg,#075a2d,#0b944b);color:#fff;padding:18px}.sidehead h3{margin:0}.sidehead p{margin:3px 0;font-size:11px}.close{float:right;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:7px;padding:5px 8px}.nav{padding:12px}.nav small{display:block;color:#89958f;padding:10px 12px 5px}.nav button{width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:10px;color:#30423a;font-weight:600;margin:2px 0}.nav button:hover,.nav button.active{background:#e7f6ed;color:#08783b}.nav .construction-nav{background:linear-gradient(135deg,#eaf8ef,#f7fcf8);color:#075f35;border:1px solid #bfe2cd;box-shadow:0 5px 14px rgba(7,95,53,.08);position:relative}.nav .construction-nav span{float:right;font-size:14px;color:#0a8d47}.nav .construction-nav:hover{background:linear-gradient(135deg,#dff5e7,#eefaf2);transform:translateX(2px)}.nav .danger{color:#d32f36}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1200;display:none}.overlay.show{display:block}
+main{max-width:1250px;margin:auto;padding:15px}.page{display:none}.page.active{display:block}.school{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:center;box-shadow:var(--shadow);margin-bottom:14px}.school h1{font-size:22px;color:#075f31;margin:0}.school p{margin:4px;color:#69766f;font-size:12px}.notice{background:#eaf8ef;border:1px solid #bfe8cd;color:#086638;border-radius:12px;padding:10px;margin-bottom:15px;overflow:hidden}.hero{background:linear-gradient(135deg,#086d37,#12a95b);color:#fff;padding:22px;border-radius:19px;position:relative;overflow:hidden}.hero h2{margin:0 0 5px}.hero p{margin:0;opacity:.9}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:15px 0}.stat{color:#fff;padding:18px;border-radius:16px;box-shadow:var(--shadow)}.stat h4{margin:0 0 7px;font-size:13px}.stat strong{font-size:24px}.inc{background:linear-gradient(135deg,#07813e,#17b65d)}.exp{background:linear-gradient(135deg,#d5282d,#f0494e)}.bal{background:linear-gradient(135deg,#1976c9,#358ee8)}.dashgrid{display:grid;grid-template-columns:1.45fr 1fr;gap:15px}.card,.tablecard,.formcard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:16px}.card h3{margin:0 0 11px;color:#145f39}.chart{height:290px}.chart canvas{width:100%;height:100%}.features{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.feature{border:1px solid var(--line);border-radius:11px;padding:10px;background:#fbfdfc}.feature b{display:block;color:#14653c}.feature span{font-size:12px;color:var(--muted)}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.quick button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px;color:#155f3a;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:4px 0 14px}.title h2{margin:0;color:#075f31}.back{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;color:#175f3b}.formcard{max-width:950px;margin:auto}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.field label{display:block;font-size:12px;font-weight:700;color:#53625b;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #d3ded8;border-radius:10px;outline:none;background:#fff}.field input:focus,.field select:focus,.field textarea:focus{border-color:#0b9a50;box-shadow:0 0 0 3px rgba(11,154,80,.1)}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{border:0;border-radius:10px;padding:11px 16px;color:#fff;background:var(--g2);font-weight:700}.btn.red{background:var(--red)}.btn.blue{background:var(--blue)}.btn.orange{background:var(--orange)}.btn.gray{background:#6e7a74}.msg{display:none;padding:10px;border-radius:10px;margin-bottom:12px;font-size:13px}.msg.show{display:block}.msg.err{background:#fff0f0;color:#a82329;border:1px solid #f2c6c8}.msg.ok{background:#eaf8ef;color:#0b6937;border:1px solid #bfe8cd}.preview{margin-top:15px;background:#f8fbf9;border:1px solid var(--line);border-radius:13px;padding:12px}.preview h4{margin:0 0 8px;color:#14653c}.mini{display:grid;gap:6px}.minirow{display:flex;justify-content:space-between;border-bottom:1px solid #edf1ee;padding-bottom:6px;font-size:12px}.empty{text-align:center;color:#89948e;padding:25px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px}.toolbar input,.toolbar select{padding:10px;border:1px solid #d3ded8;border-radius:10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:780px}th,td{padding:8px;border-bottom:1px solid #e6ece8;text-align:center;font-size:12px}th{background:#eaf5ed;color:#195f3b}tr:nth-child(even) td{background:#fbfdfc}.action button{border:0;color:#fff;padding:5px 8px;border-radius:6px;font-size:10px;margin:2px}.edit{background:#f28b19}.del{background:#dc3035}.total{text-align:right;font-weight:700;padding:11px;color:#0b6a39}.sectors{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}.list{list-style:none;padding:0;margin:0}.list li{display:flex;justify-content:space-between;gap:8px;padding:9px;border-bottom:1px solid #edf1ee}.report-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.report-controls label{font-size:11px;font-weight:700;color:#52615a}.report-controls input,.report-controls select{width:100%;padding:10px;border:1px solid #d3ded8;border-radius:10px}.footer{text-align:center;color:#7d8983;font-size:12px;padding:25px 0 10px}.toast{position:fixed;right:15px;bottom:16px;background:#18382b;color:#fff;padding:12px 15px;border-radius:10px;z-index:2000;transform:translateY(130px);transition:.25s}.toast.show{transform:translateY(0)}.date-modal{position:fixed;inset:0;background:rgba(10,35,24,.48);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:3000}.date-modal.show{display:flex}.date-modal-card{width:min(430px,100%);background:#fff;border-radius:22px;padding:22px;box-shadow:0 25px 70px rgba(0,0,0,.28);position:relative;text-align:center;border:1px solid #dce9e1}.date-modal-close{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:#f1f5f3;color:#53635b;font-size:18px}.date-modal-icon{font-size:34px;margin-top:4px}.date-modal-title{font-size:20px;font-weight:800;color:#075f31;margin-top:5px}.date-modal-date{font-size:13px;color:#77847d;margin:5px 0 14px}.date-modal-body{background:#f7fbf8;border:1px solid #dce9e1;border-radius:14px;padding:12px;text-align:left;margin-bottom:14px}.date-modal-row{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px dashed #dfe9e3;font-size:13px}.date-modal-row:last-child{border-bottom:0}.date-modal-row b{color:#075f31;white-space:nowrap}.date-empty{text-align:center;padding:8px;color:#78857e;font-size:13px}.report-head-web{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #0a7540;padding-bottom:12px;margin-bottom:14px}.report-head-web h3{margin:0;color:#075f31;font-size:21px}.report-head-web p{margin:3px 0 0;color:#75827b;font-size:12px}.report-summary-web{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.rs-card{border-radius:14px;padding:13px;border:1px solid #dce9e1;background:#fff}.rs-card small{display:block;color:#6d7973;font-size:11px}.rs-card strong{display:block;font-size:20px;margin-top:3px}.rs-inc strong{color:#07813e}.rs-exp strong{color:#d5282d}.rs-bal strong{color:#1976c9}.report-type-badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800}.badge-i{background:#eaf8ef;color:#07813e;border:1px solid #bfe8cd}.badge-e{background:#fff0f0;color:#d5282d;border:1px solid #f2c6c8}.report-table-web{width:100%;border-collapse:collapse;min-width:800px}.report-table-web th,.report-table-web td{border:1px solid #e1e9e4;padding:8px 6px;text-align:center;font-size:12px}.report-table-web th{background:#eef7f1;color:#195f3b}.report-table-web tr:nth-child(even) td{background:#fbfdfc}.report-empty{padding:35px;text-align:center;color:#7b8781;background:#fbfdfc;border:1px dashed #cddbd3;border-radius:12px}@media(max-width:600px){.report-summary-web{grid-template-columns:1fr}.report-head-web{align-items:flex-start;flex-direction:column}}
+#printArea{display:none}
+@media(max-width:800px){.stats{grid-template-columns:1fr}.dashgrid{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.sectors{grid-template-columns:1fr}.report-controls{grid-template-columns:1fr 1fr}.school h1{font-size:18px}}
+@media(max-width:520px){.mini-brand{font-size:13px}.user{display:none}.report-controls{grid-template-columns:1fr}}
+
+/* ===== Bengali Typography Upgrade ===== */
+.school h1,.title h2,.hero h2,.card h3,.tablecard h3,.report-head-web h3,
+.date-modal-title,.login h2{
+  font-family:'Noto Serif Bengali','Kalpurush','Noto Sans Bengali','Hind Siliguri',serif;
+  font-weight:700;
+  letter-spacing:-.15px;
+}
+.field label,.btn,.nav button,.quick button,.stat h4,th,.total,
+.report-controls label,.report-type-badge,.mini-brand,.user{
+  font-family:'Noto Sans Bengali','Kalpurush','Hind Siliguri','SolaimanLipi',sans-serif;
+}
+input,select,textarea,button{
+  font-family:'Noto Sans Bengali','Kalpurush','Hind Siliguri','SolaimanLipi',sans-serif;
+}
+table,th,td,.feature,.preview,.minirow,.date-modal-row,.date-modal-body,
+.report-table-web,.report-summary-web,.rs-card{
+  font-family:'Noto Sans Bengali','Kalpurush','Hind Siliguri','SolaimanLipi',sans-serif;
+}
+.school h1{font-size:23px;line-height:1.5}
+.title h2{font-size:21px;line-height:1.5}
+.field label{font-size:13px}
+.field input,.field select,.field textarea{font-size:14px;line-height:1.5}
+th,td{font-size:13px;line-height:1.55}
+.btn{font-size:13.5px}
+.nav button{font-size:14px}
+
+/* ===== UPDATED PRINT STYLES (Larger & Clearer Font Sizes for Printing) ===== */
+@media print{ 
+  body,button,input,select,textarea,table,th,td{
+    font-family:'Kalpurush','Noto Sans Bengali','Hind Siliguri','SolaimanLipi',sans-serif;
+  } 
+  @page{size:A4;margin:10mm}
+  body{background:#fff;font-family:'Kalpurush','Noto Serif Bengali','Hind Siliguri','SolaimanLipi',sans-serif}
+  body>*{display:none!important}
+  #printArea{display:block!important;position:absolute;left:0;top:0;width:100%}
+  .pp{width:100%;min-height:277mm;position:relative;page-break-after:always;padding-bottom:17mm}
+  .pp:last-child{page-break-after:auto}
+  .ph{text-align:center;border-bottom:1.5px solid #222;padding-bottom:8px;margin-bottom:10px}
+  .ph h1{font-size:22px!important;margin:0}
+  .ph p{font-size:13px!important;margin:3px}
+  .pt{text-align:center;font-size:18px!important;font-weight:700;margin:8px}
+  .pm{text-align:center;font-size:12px!important;margin-bottom:8px}
+  .ptbl{width:100%;border-collapse:collapse;table-layout:fixed}
+  .ptbl th,.ptbl td{border:1px solid #777;padding:8px 6px!important;font-size:13.5px!important;word-break:break-word;text-align:center}
+  .ptbl th{background:#eaf5ed!important;color:#0a5733;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sub{border:1.2px solid #3f5148;padding:8px 10px;margin-top:8px;text-align:right;font-size:13.5px!important;font-weight:800;background:#f7faf8;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .grand{margin-top:6px;text-align:right;font-size:14px!important;font-weight:800;padding:8px;background:#eef7f1;border:1px solid #68756e;line-height:1.7;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .ptype-i{color:#08783b;font-weight:800}.ptype-e{color:#c62828;font-weight:800}
+  .words{font-size:12px!important;margin-top:6px}
+  .sigrow{display:flex;justify-content:space-between;margin-top:18mm;font-size:12px!important}
+  .sig{width:28%;text-align:center;border-top:1px solid #333;padding-top:4px}
+  .pf{position:absolute;bottom:3mm;left:0;right:0;text-align:center;font-size:10px!important;color:#555}
+}
+
+.msg.ok{display:block!important;background:#eaf8ef!important;color:#08783b!important;border:1px solid #bfe8cd!important;font-weight:800!important;box-shadow:0 4px 14px rgba(8,120,59,.08)}
+.msg.err{display:block!important}
+.mini-count{margin-top:8px;padding-top:8px;border-top:1px dashed #dce9e1;color:#68766f;font-size:11px;font-weight:700;text-align:right}
+.minirow{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px solid #e9efeb}
+.minirow:last-of-type{border-bottom:0}.minirow b:last-child{white-space:nowrap;color:#075f31}
+
+/* =========================================================
+    V7 PREMIUM UI — visual layer only; data/logic preserved
+   ========================================================= */
+:root{
+  --g:#086b38;--g2:#10a957;--g3:#073f24;--mint:#eaf8f0;
+  --bg:#f2f6f4;--card:rgba(255,255,255,.96);--line:#dfe9e3;
+  --text:#21352c;--muted:#718078;--shadow:0 12px 35px rgba(18,63,42,.09);
+}
+html{scroll-behavior:smooth}
 body{
-  margin:0;
-  font-family:"Noto Serif Bengali", serif;
-  background:#eef2f7;
+  background:
+    radial-gradient(circle at 10% 0%,rgba(16,169,87,.09),transparent 26%),
+    radial-gradient(circle at 90% 15%,rgba(36,126,221,.07),transparent 22%),
+    linear-gradient(180deg,#f7faf8 0%,#eef4f1 100%);
 }
-.header{
-  background:linear-gradient(135deg,#0f766e,#2563eb);
-  color:white;
-  padding:14px;
-  text-align:center;
-  font-size:20px;
-  font-weight:700;
+.top{
+  height:66px;padding:0 18px;
+  background:linear-gradient(120deg,#063f25 0%,#08783f 48%,#0eaa59 100%);
+  box-shadow:0 8px 26px rgba(3,55,32,.24);
+  border-bottom:1px solid rgba(255,255,255,.12);
 }
-.clock{
-  text-align:center;
-  padding:6px;
-  background:#ecfeff;
-  font-weight:700;
+.top:after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent)}
+.menu{width:46px;height:46px;border-radius:15px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px rgba(255,255,255,.1);font-size:25px}
+.mini-brand{font-size:17px;letter-spacing:.1px}
+.user{padding:8px 12px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.clock{opacity:.9}
+.sidebar{width:310px;border-right:1px solid #dfe9e3;background:rgba(255,255,255,.97);box-shadow:18px 0 45px rgba(0,0,0,.14)}
+.sidehead{padding:21px 18px;background:linear-gradient(135deg,#063f25,#087b40 60%,#0ba958);position:relative;overflow:hidden}
+.sidehead:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-70px;bottom:-85px;background:rgba(255,255,255,.08)}
+.sidehead h3{font-family:'Noto Serif Bengali','Kalpurush','Noto Sans Bengali',serif;font-size:20px;position:relative;z-index:1}
+.sidehead p{opacity:.8;position:relative;z-index:1}
+.close{font-size:16px;position:relative;z-index:2}
+.nav{padding:14px}.nav small{font-size:11px;text-transform:none;letter-spacing:.2px;color:#8a9891;padding:13px 10px 6px}
+.nav button{padding:12px 13px;border:1px solid transparent;transition:.18s ease;font-size:14px}
+.nav button:hover{transform:translateX(3px);background:#f0f8f3}.nav button.active{background:linear-gradient(90deg,#e7f7ed,#f5fbf7);border-color:#cfe8d9;box-shadow:inset 3px 0 #0a9550}
+main{max-width:1320px;padding:18px}
+.school{border:1px solid rgba(210,226,218,.95);border-radius:20px;padding:20px 18px;background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(250,253,251,.98));box-shadow:var(--shadow);position:relative;overflow:hidden}
+.school:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#075b30,#12a85a,#075b30)}
+.school h1{font-size:25px;color:#075b31;margin-top:3px}
+.school p{font-size:12.5px}
+.notice{border-radius:14px;background:linear-gradient(90deg,#eefaf3,#f7fcf9);border:1px solid #cde9d7;box-shadow:0 5px 15px rgba(9,115,57,.04);padding:11px 13px}
+.hero{border-radius:22px;padding:25px;background:linear-gradient(125deg,#063f25,#087b40 55%,#12a95c);box-shadow:0 15px 35px rgba(4,93,48,.18)}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-70px;top:-100px;background:rgba(255,255,255,.07)}
+.hero h2{font-size:22px}.hero p{font-size:13px}
+.stats{gap:16px}.stat{min-height:112px;padding:20px;border-radius:19px;position:relative;overflow:hidden;box-shadow:0 12px 26px rgba(0,0,0,.09);border:1px solid rgba(255,255,255,.12)}
+.stat:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;right:-30px;top:-28px;background:rgba(255,255,255,.10)}
+.stat h4{font-size:13px;opacity:.92}.stat strong{font-size:25px;letter-spacing:.2px}
+.inc{background:linear-gradient(135deg,#087a3c,#13b65e)}.exp{background:linear-gradient(135deg,#c9232b,#ed4147)}.bal{background:linear-gradient(135deg,#166dbd,#318be2)}
+.dashgrid{gap:17px}.card,.tablecard,.formcard{border:1px solid rgba(218,230,223,.95);border-radius:19px;box-shadow:var(--shadow);background:var(--card);padding:18px}
+.card h3,.tablecard h3{font-size:18px}.feature{border-radius:13px;background:linear-gradient(180deg,#fff,#f8fbf9);padding:12px;border-color:#e1ebe5;transition:.18s}.feature:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,61,39,.06)}
+.quick{gap:11px}.quick button{border-radius:13px;padding:13px;background:#fff;border-color:#dfe9e3;transition:.18s}.quick button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,61,39,.08);border-color:#bcdcca}
+.title{margin:6px 0 16px}.title h2{font-size:22px}.back{border-radius:12px;box-shadow:0 5px 12px rgba(0,0,0,.04)}
+.formcard{max-width:980px}.grid{gap:14px}.field label{font-size:13px;color:#42554b;margin-bottom:6px}.field input,.field select,.field textarea{border:1px solid #cedbd3;border-radius:13px;padding:12px 13px;background:#fcfefd;box-shadow:inset 0 1px 2px rgba(0,0,0,.02);transition:.18s}.field input:hover,.field select:hover,.field textarea:hover{border-color:#b8cfc1}.field input:focus,.field select:focus,.field textarea:focus{border-color:#0b9a50;box-shadow:0 0 0 4px rgba(11,154,80,.09),0 4px 12px rgba(11,154,80,.04)}
+.actions{gap:10px}.btn{border-radius:12px;padding:12px 17px;box-shadow:0 7px 15px rgba(0,0,0,.07);transition:.18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.03)}.btn:active{transform:translateY(0)}
+.msg{border-radius:13px;padding:11px 13px}.preview{border-radius:16px;background:linear-gradient(180deg,#fbfdfc,#f4faf7);padding:14px}.preview h4{font-size:16px}.minirow{padding:10px 5px;font-size:13px}.minirow b:last-child{font-size:14px}.mini-count{font-size:11px}
+.toolbar{padding:12px;border:1px solid #dfe9e3;background:#f8fbf9;border-radius:14px}.toolbar input,.toolbar select{border-radius:11px;background:#fff}
+.tablewrap{border-radius:14px;box-shadow:0 5px 15px rgba(15,61,39,.04)}table{min-width:780px}th{padding:10px 8px;background:linear-gradient(180deg,#eaf7ef,#e2f2e8);font-size:13px}td{padding:9px 7px;font-size:13px}tr:hover td{background:#f5faf7!important}
+.action button{padding:6px 9px;border-radius:7px}.total{font-size:14px;background:#f5faf7;border-top:1px solid #dce9e1}
+.sectors{gap:17px}.list{border:1px solid #e1ebe5;border-radius:14px;overflow:hidden}.list li{padding:11px 12px;background:#fff}.list li:nth-child(even){background:#f9fcfa}
+.report-controls{padding:14px;border-radius:15px;background:linear-gradient(180deg,#f9fcfa,#f2f8f4);border:1px solid #dfe9e3}.report-controls input,.report-controls select{border-radius:11px;background:#fff}
+.report-head-web{padding:0 0 13px}.report-summary-web{gap:12px}.rs-card{border-radius:15px;box-shadow:0 5px 15px rgba(15,61,39,.04)}
+.footer{padding:30px 0 14px;color:#7b8981}
+.toast{right:18px;bottom:18px;border-radius:13px;padding:13px 16px;box-shadow:0 12px 30px rgba(0,0,0,.18);background:linear-gradient(135deg,#123d2b,#0b6b3b)}
+.date-modal-card{border-radius:24px}.date-modal-title{font-size:21px}
+.login{border:1px solid #dce9e1;box-shadow:0 22px 65px rgba(13,69,43,.15)}.login input{border-radius:13px;padding:14px}.login button{border-radius:13px;background:linear-gradient(135deg,#075f31,#0ca451);box-shadow:0 10px 20px rgba(8,120,59,.18)}
+@media(max-width:800px){main{padding:12px}.school{padding:17px 13px}.school h1{font-size:20px}.hero{padding:20px;border-radius:18px}.stats{gap:10px}.stat{min-height:96px;padding:16px;border-radius:16px}.stat strong{font-size:22px}.card,.tablecard,.formcard{border-radius:16px;padding:14px}.quick{gap:8px}.quick button{padding:11px 8px;font-size:12px}}
+@media(max-width:520px){.top{height:62px;padding:0 10px}.mini-brand{font-size:14px}.menu{width:43px;height:43px}.clock{display:none}.sidebar{width:min(310px,88vw)}.school h1{font-size:18px}.hero h2{font-size:19px}.stat strong{font-size:20px}.quick button{font-size:11.5px}.title h2{font-size:19px}.field input,.field select,.field textarea{padding:13px;font-size:14px}.btn{width:auto;min-height:46px}.report-head-web h3{font-size:18px}}
+
+/* ===== V9 Locked Notice ===== */
+.locked-notice{
+  width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px;
+  background:linear-gradient(135deg,#e8fff1,#f4fff8);
+  border:1px solid #b9e7c8; color:#175c38; font-weight:700;
+  text-align:center; font-size:13px;
 }
-.marquee{
-  background:#dbeafe;
-  overflow:hidden;
-  white-space:nowrap;
+.notice-marquee{
+  background:linear-gradient(90deg,#075d2c,#0b8f49,#075d2c)!important;
+  color:#fff!important; border:none!important; box-shadow:0 7px 18px rgba(5,91,44,.16);
 }
-.marquee span{
-  display:inline-block;
-  padding-left:100%;
-  animation:scroll 18s linear infinite;
+@media print{
+  body{background:#fff!important;}
+  .print-report-header{
+    background:linear-gradient(135deg,#0a6b35,#11864a)!important;
+    color:#fff!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+    border-radius:10px!important;
+    padding:12px!important;
+  }
+  table thead th{
+    background:#e7f5eb!important;
+    color:#123f29!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+  table tbody tr:nth-child(even){
+    background:#f7fbf8!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+  .income-row td:last-child,.income-amount{
+    color:#08783a!important;font-weight:700!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  .expense-row td:last-child,.expense-amount{
+    color:#b3262d!important;font-weight:700!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  .page-total{
+    background:#eef8f1!important;
+    border:1px solid #a9d7b8!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
+  .grand-total{
+    background:#e4f3e9!important;
+    border:2px solid #27824b!important;
+    -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;
+  }
 }
-@keyframes scroll{
-  from{transform:translateX(0)}
-  to{transform:translateX(-100%)}
+
+
+/* ===== V10 Madrasa Logo + Print Watermark ===== */
+.school-logo-wrap{
+  display:flex;justify-content:center;align-items:center;margin-bottom:8px;
 }
-.container{
-  max-width:500px;
-  margin:auto;
-  background:white;
-  min-height:100vh;
+.school-logo{
+  width:74px;height:74px;object-fit:contain;display:block;
+  filter:drop-shadow(0 5px 10px rgba(8,92,49,.12));
 }
-.buttons{
-  padding:20px;
+.ph{position:relative;overflow:hidden}
+.ph-brand{position:relative;display:block;text-align:center;min-height:54px;margin-bottom:6px}.ph-text{text-align:center;padding:0 62px}.ph .ph-sub{font-weight:700;color:#0b7d45;margin-top:4px}.ph .print-logo{
+  width:48px;height:48px;object-fit:contain;display:block;margin:0 auto 4px;
+  position:relative;z-index:2;
 }
-.btn{
-  width:100%;
-  padding:18px;
-  margin:12px 0;
-  font-size:20px;
-  font-weight:700;
-  border:none;
-  border-radius:22px;
-  color:white;
-}
-.b1{background:#7c3aed;}
-.b2{background:#ea580c;}
-.b3{background:#16a34a;}
-.b4{background:#2563eb;}
-.content{
-  padding:20px;
-  line-height:2;
-  font-size:18px;
-  white-space:pre-line;
-}
-h2{
-  text-align:center;
-}
+.pp::before{
+  content:"";position:absolute;inset:40mm 25mm 35mm 25mm;
+  background-image:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAooAAAI6CAYAAACgvmn5AAABBmlDQ1BJQ0MgUHJvZmlsZQAAeJxjYGCSYAACFgMGhty8kqIgdyeFiMgoBQYkkJhcXMCAGzAyMHy7BiIZGC7r4lGHC3CmpBYnA+kPQFxSBLQcaGQKkC2SDmFXgNhJEHYPiF0UEuQMZC8AsjXSkdhJSOzykoISIPsESH1yQRGIfQfItsnNKU1GuJuBJzUvNBhIRwCxDEMxQxCDO4MTGX7ACxDhmb+IgcHiKwMD8wSEWNJMBobtrQwMErcQYipAP/C3MDBsO1+QWJQIFmIBYqa0NAaGT8sZGHgjGRiELzAwcEVj2oGICxx+VQD71Z0hHwjTGXIYUoEingx5DMkMekCWEYMBgyGDGQCSpUCz8yM2qAABAABJREFUeNrs/Xd8XNd5Jo4/55x7pxdMwaD3RgLsYBdJUDLVJStODKUnm9hRyia/7CabTfa3G4PIbvab8nU+u8naSZjiOMm6EE5cYku2KkFJFhvECoAVIED0Pr3ce875/jFzx5fDAUXJliXZePXBR8TM4M6dc++c85znfZ/nJViLtViLtfg+RXd3NzP+PTc3Rw4ePIje3l79HRxK9fl85YQQ0dLS8hM+n6/W6XQKl8vlSCQSv2i32xVVVaGqKiild/wwxkAIyR/M/G9zSCkhpbzj35xzcM4hpYSu6xBCQNd16LqOVCqVtFqtf59IJLRMJkMXFhauXrly5StSSra8vDwBQLydD3r06FE2ODhIhoaGpPFYX1+ffLvHWYu1WIu1eCdB1oZgLX6Q7infubtC3gCowLbYCgFwbtu8PODx69KgghBQbb/fGjRsrXS4XIYRIVVXXW63WRwEIi8VCVVWF3W6HxWKB1WqlDodDaJq2DcAGp9Mp3G63w+v1wuVywe12w2Kx5F+vKAoAFAWLt904ZPWpcDWgKISAlBJCiDxQzGQySKVSSKVSiMfjSCaTWF5eRiQSSSSTSQpggFI6GI/HaTqdFpqmIZ1OI5PJQNM0oWka1TTty6lUajSVSpFkMqnfuHHj+t3Gde0+/n7dx2Bv+aI+oA/ga6O1FmntAcS3W4j26X7u6vjNZh0KQ7e2Qhw9DHj7cQ/7gD/5AGAv5Wnx/geDc3BwBgIMHDwoAOHz4sBmE5ZmvlpaWXR6PB263G5TSXw4GgyWqqm7yeDxNLpcLdrsdLpcLJSUlcDqdcLlccDqd+R+73Q6bzQZVVUEIgaIoUBRFMMZEDvwRKSUjhMD4Me4J4/d7utFyrzPfT+ZjrXafmcCkLoQA5xy6rlMpJTUYx0wmg3Q6jVQqhWQyiXg8jlgshkQigUgkgsXFRUQiEUSjUaysrIBz/vVoNDpLCPmbaDQqM5kMuXDhwq1kMjllnJcQgubAIsmNPT127BhCoZDs6+tbAy7fZfT0gPb23huDK3t6KA73ysOHewjQi6GhbjI310eMOauvbw1IrsUaUFyLtfieAsODAA4fhKB/APEWONC6qR4HnU7Apjp/yWaz+y1Wm7RZbESxCAACHBQZTuVKTCYXItpvXLgwPgqAYi2N9zauSRc7ePAgOjo65I//+I/ztwLnDQ0Nh9ra2n6rqqrK73a7d5WWliIYDCIUCiEUCsHlckFVVckYIxaLRqaqKlVVFaqqgjFmgMF8uphSagAjYoDD1UDbvQLDwr8p9rdvdTxzIC3yN8YgCSGEzP3DAJL5VHaOkaS6rlNd16WmaSSVSmFpaQmLi4uYn5/H4uIiVlZW5icnJ08NDw8fGRoaegPA/N1A7xe/+EU2ODhIjh07hv7+fo41BvLtrJESALZvDD5a4rT8B0agCqmDSglIKQgBTSRT/cl07MTSMiI35vDG3TchgPhEDz18rJceA3CwH6J3bf5ZizWguBZrce/3Yw9AhrpBiuy87ZtaPE+VeGzU62FSUUSHQvXH7E4q3S4rsSvUbbWQZqeNwm5hsFutsKpWKIoKSgkkpZDEhmiKYXqR48zFqd9+7qXLf9bV1aX09/fra8N/9/mhp6eH9Pb23rGgtbW1PVxeXu73eDwWAL/q8XgsLpcLXq8XXq8XjLGt1dXVCIVC8Hq9wkgTu1wu6XQ6paIoNAfW3xKEmUFpIXArBGjFHn8rQPkWYO+21xW+tth7ml9TCELNr3mLc+S5VDaJx+MIh8OIxWJ0amoK4+PjCIfD05lMZiYWi5FEIiGXl5czjLG/XF5ezszNzS1duHDhW4UHzN3zhd+vNfBYEAaT+PDB9f/Pumbf79VVOmCjcVCRBDgHgYTGOVK6QFqTWI5mAIazsViaxJOcp5KE6lx5hUh6KhxPKHNhPn5xeOXVwvcx0tp9fbcBxrXrsRbvi1DWhmAt3gdBu7pAjx+HLiXQC0j0AQBs+zY6P1JR6vAzpu502OgDToes9nqt8ProvvF4Kt5PB5VTgdljgslvgsFi5SggIOFRGQSiDJBRSWCCpggyxYj6iZjIXIqrTao0DwEEA/WvXAABIT08PGRoaIj6fj/7N3/yNZgY/vb29EoB93759P1teXq64XK5yKeVPO53OxlAohNLS0vyP3++H3++Hx+OBqqpCURTJGIMQggHZmkEDHOm6fhuYMp4rBIXG3xUCrdVYtEKmsqgyropYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlXlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlXlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYWlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlXlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYvYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlYlu0e.xml
+<html>
+<head>
+<style>
+  body {
+    background-page: #faf8f5;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 12mm;
+    background-color: #faf8f5;
+  }
+  body {
+    font-family: 'Noto Sans Bengali', 'SolaimanLipi', 'Hind Siliguri', Arial, sans-serif;
+    color: #26362f;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    margin: 0;
+    padding: 0;
+  }
+  .header {
+    background: linear-gradient(135deg, #08783b, #0ca451);
+    color: #fff;
+    margin: -15mm -12mm 20px -12mm;
+    padding: 24mm 12mm 18px 12mm;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(8, 120, 59, 0.15);
+  }
+  .header h1 {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 20pt;
+    margin: 0 0 4px 0;
+    font-weight: 700;
+  }
+  .header p {
+    margin: 0;
+    font-size: 11pt;
+    opacity: 0.95;
+    font-family: 'Noto Sans Bengali', sans-serif;
+  }
+  .meta-box {
+    background: #fff;
+    border: 1px solid #d3ded8;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: table;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .meta-col {
+    display: table-cell;
+    width: 33.33%;
+    font-size: 10pt;
+  }
+  .meta-col strong {
+    color: #075f31;
+  }
+  .section-title {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 14pt;
+    color: #075f31;
+    border-left: 4px solid #08783b;
+    padding-left: 8px;
+    margin: 22px 0 10px 0;
+    page-break-after: avoid;
+  }
+  .summary-grid {
+    display: table;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  .summary-card {
+    display: table-cell;
+    width: 33.33%;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #dce9e1;
+    border-radius: 10px;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .summary-card + .summary-card {
+    padding-left: 10px;
+  }
+  .summary-card small {
+    display: block;
+    color: #748078;
+    font-size: 9.5pt;
+  }
+  .summary-card strong {
+    display: block;
+    font-size: 14pt;
+    margin-top: 3px;
+  }
+  .sc-inc strong { color: #07813e; }
+  .sc-exp strong { color: #d5282d; }
+  .sc-bal strong { color: #1976c9; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    font-size: 10pt;
+  }
+  th, td {
+    border: 1px solid #d3ded8;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  th {
+    background: #eaf5ed;
+    color: #195f3b;
+    font-weight: 700;
+  }
+  tr:nth-child(even) td {
+    background: #fbfdfc;
+  }
+  .text-left { text-align: left; }
+  .text-right { text-align: right; }
+  .income-val { color: #07813e; font-weight: 700; }
+  .expense-val { color: #d5282d; font-weight: 700; }
+  
+  .footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 9pt;
+    color: #7d8983;
+    border-top: 1px dashed #d3ded8;
+    padding-top: 10px;
+    page-break-inside: avoid;
+  }
+  .sig-row {
+    display: table;
+    width: 100%;
+    margin-top: 40px;
+    page-break-inside: avoid;
+  }
+  .sig-cell {
+    display: table-cell;
+    width: 33.33%;
+    text-align: center;
+    font-size: 10pt;
+  }
+  .sig-line {
+    border-top: 1px solid #333;
+    width: 80%;
+    margin: 0 auto;
+    padding-top: 5px;
+  }
 </style>
 </head>
-
 <body>
 
-<div class="header">📘 আমার হৃদয়ের স্বপ্ন</div>
-<div class="clock" id="clock"></div>
-
-<div class="marquee">
-<span>بِسْمِ اللهِ الرَّحْمٰنِ الرَحِيْمِ — মুসলমানের পূর্ণাঙ্গ ইসলামিক জীবনব্যবস্থা</span>
+<div class="header">
+  <h1>মাদ্রাসা হিসাব ব্যবস্থাপনা ও নিরীক্ষা রিপোর্ট</h1>
+  <p>আর্থিক বিবরণী, আয়-ব্যয় এবং নির্মাণ খাতের বিস্তারিত হিসাব</p>
 </div>
 
-<div class="container">
-
-<div class="buttons">
-<button class="btn b1" onclick="show('intro')">ভূমিকা</button>
-<button class="btn b2" onclick="show('author')">লেখকের কথা</button>
-<button class="btn b3" onclick="show('c1')">অধ্যায়–১</button>
-<button class="btn b4" onclick="show('c2')">অধ্যায়–২</button>
+<div class="meta-box">
+  <div class="meta-col">
+    <strong>প্রতিবেদনের ধরণ:</strong> সার্বিক আর্থিক হিসাব
+  </div>
+  <div class="meta-col">
+    <strong>তৈরির তারিখ:</strong> ০২ সেপ্টেম্বর, ২০২৬
+  </div>
+  <div class="meta-col">
+    <strong>স্ট্যাটাস:</strong> নিরীক্ষিত ও অনুমোদিত
+  </div>
 </div>
 
-<div class="content" id="content">
-বাটনে ক্লিক করে পড়া শুরু করুন 📖
+<div class="summary-grid">
+  <div class="summary-card sc-inc">
+    <small>মোট আয়</small>
+    <strong>৳ ১,৪৫,০০০</strong>
+  </div>
+  <div class="summary-card sc-exp">
+    <small>মোট ব্যয়</small>
+    <strong>৳ ৯৮,৫০০</strong>
+  </div>
+  <div class="summary-card sc-bal">
+    <small>বর্তমান উদ্বৃত্ত (ব্যালেন্স)</small>
+    <strong>৳ ৪৬,৫০০</strong>
+  </div>
 </div>
 
+<div class="section-title">১. মাসিক খাতভিত্তিক আয়-ব্যয়ের সারসংক্ষেপ</div>
+<table>
+  <thead>
+    <tr>
+      <th class="text-left">খাতের বিবরণ</th>
+      <th>আয় (টাকা)</th>
+      <th>ব্যয় (টাকা)</th>
+      <th>অবস্থা / মন্তব্য</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="text-left">ছাত্রদের মাসিক বেতন ও ফি</td>
+      <td class="income-val">৳ ৪৫,০০০</td>
+      <td>-</td>
+      <td>নিয়মিত সংগ্রহ</td>
+    </tr>
+    <tr>
+      <td class="text-left">যাকাত, দান ও সদকা</td>
+      <td class="income-val">৳ ৭০,০০০</td>
+      <td>-</td>
+      <td>স্থানীয় উৎস</td>
+    </tr>
+    <tr>
+      <td class="text-left">শিক্ষক ও স্টাফদের বেতন</td>
+      <td>-</td>
+      <td class="expense-val">৳ ৬০,০০০</td>
+      <td>পরিশোধিত</td>
+    </tr>
+    <tr>
+      <td class="text-left">বিদ্যুৎ, পানি ও অন্যান্য ইউটিলিটি</td>
+      <td>-</td>
+      <td class="expense-val">৳ ৮,৫০০</td>
+      <td>পরিশোধিত</td>
+    </tr>
+    <tr>
+      <td class="text-left">খাবার ও ছাত্রাবাস খরচ</td>
+      <td>-</td>
+      <td class="expense-val">৳ ৩০,০০০</td>
+      <td>নিয়মিত</td>
+    </tr>
+    <tr>
+      <td class="text-left">অন্যান্য অনুদান ও আয়</td>
+      <td class="income-val">৳ ৩০,০০০</td>
+      <td>-</td>
+      <td>বিশেষ অনুদান</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th class="text-left">মোট</th>
+      <th class="income-val">৳ ১,৪৫,০০০</th>
+      <th class="expense-val">৳ ৯৮,৫০০</th>
+      <th>নিট: ৳ ৪৬,৫০০</th>
+    </tr>
+  </tfoot>
+</table>
+
+<div class="section-title">২. নির্মাণ ও উন্নয়ন ফান্ড হিসাব</div>
+<table>
+  <thead>
+    <tr>
+      <th class="text-left">বিবরণ</th>
+      <th>পরিমাণ / পরিমাণক</th>
+      <th>জমা / খরচ (টাকা)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="text-left">নির্মাণ ফান্ড প্রাথমিক জমা</td>
+      <td>শুরু ফান্ড</td>
+      <td class="income-val">৳ ২,০০,০০০</td>
+    </tr>
+    <tr>
+      <td class="text-left">ইটের ক্রয় ও পরিবহন</td>
+      <td>৫,০০০ পিস</td>
+      <td class="expense-val">৳ ৬০,০০০</td>
+    </tr>
+    <tr>
+      <td class="text-left">সিমেন্ট ও রড ক্রয়</td>
+      <td>নির্ধারিত কোটা</td>
+      <td class="expense-val">৳ ৮০,০০০</td>
+    </tr>
+    <tr>
+      <td class="text-left">মিস্ত্রি ও শ্রমিকের মজুরি</td>
+      <td>সাপ্তাহিক বিল</td>
+      <td class="expense-val">৳ ৪৫,০০০</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th class="text-left" colspan="2">নির্মাণ খাতের জের</th>
+      <th class="income-val">৳ ১৫,০০০</th>
+    </tr>
+  </tfoot>
+</table>
+
+<div class="sig-row">
+  <div class="sig-cell">
+    <div class="sig-line">হিসابরক্ষক</div>
+  </div>
+  <div class="sig-cell">
+    <div class="sig-line">প্রধান শিক্ষক / মুহতামিম</div>
+  </div>
+  <div class="sig-cell">
+    <div class="sig-line">সভাপতি / ক্যাশিয়ার</div>
+  </div>
 </div>
 
-<script>
-function show(id){
-  document.getElementById("content").innerHTML =
-  document.getElementById(id).innerHTML;
-}
-
-function clock(){
-  document.getElementById("clock").innerText =
-  "লাইভ সময়: " + new Date().toLocaleTimeString('bn-BD');
-}
-setInterval(clock,1000); clock();
-</script>
-
-<!-- ===== Hidden Book Content ===== -->
-
-<div style="display:none">
-
-<div id="intro">
-<h2>ভূমিকা</h2>
-
-সমস্ত প্রশংসা আল্লাহ তাআলার জন্য, যিনি মানবজাতিকে সঠিক পথের দিশা দেওয়ার জন্য ইসলাম নামক পরিপূর্ণ জীবনব্যবস্থা দান করেছেন। দরূদ ও সালাম বর্ষিত হোক মানবতার মুক্তির দূত, শেষ নবী মুহাম্মদ ﷺ–এর প্রতি।
-
-ইসলাম কেবল কিছু ইবাদত বা ধর্মীয় আচার–অনুষ্ঠানের নাম নয়; বরং এটি মানুষের ব্যক্তি জীবন, পারিবারিক জীবন, সামাজিক জীবন এবং আখিরাত—সবকিছুর জন্য পূর্ণাঙ্গ দিকনির্দেশনা প্রদান করে।
-
-একজন মুসলমান কীভাবে বিশ্বাস করবে, কীভাবে ইবাদত করবে, কীভাবে চলবে, কথা বলবে, উপার্জন করবে এবং সমাজে বসবাস করবে—ইসলাম তার প্রতিটি বিষয়ে সুস্পষ্ট নির্দেশনা দিয়েছে।
-
-এই বই “আমার হৃদয়ের স্বপ্ন” সেই দিকনির্দেশনাগুলোকে সহজ, গুছানো ও প্রাথমিক ভাষায় উপস্থাপনের একটি ক্ষুদ্র প্রয়াস।
-
-আমরা যদি ইসলামের আলোকে জীবন পরিচালনা করি, তাহলে ইনশাআল্লাহ আমাদের ব্যক্তিগত জীবন হবে সুন্দর, পরিবার হবে শান্তিময় এবং সমাজ হবে কল্যাণমুখী।
-</div>
-
-<div id="author">
-<h2>লেখকের কথা</h2>
-
-মানুষের হৃদয়ে অনেক স্বপ্ন থাকে—কিছু দুনিয়াকে ঘিরে, কিছু আখিরাতকে কেন্দ্র করে। কিন্তু একজন মুমিনের সবচেয়ে বড় স্বপ্ন হলো আল্লাহর সন্তুষ্টি অর্জন করা এবং ইসলামের আলোকে নিজের জীবন গড়ে তোলা।
-
-এই বইটির নাম “আমার হৃদয়ের স্বপ্ন”—কারণ এটি কেবল একটি বই নয়; বরং একজন মুসলমান হিসেবে আমার অন্তরের গভীর আকাঙ্ক্ষার প্রকাশ।
-
-এই হৃদয়ের স্বপ্ন হলো—প্রতিটি মুসলমান যেন তার রবকে চিনে, রাসূল ﷺ–এর সুন্নাহকে ভালোবাসে এবং ইসলামের সুন্দর জীবনব্যবস্থাকে নিজের জীবনে বাস্তবায়ন করে।
-
-এই বই কেন লেখা—
-• সাধারণ মুসলমানের সামনে ইসলামকে সহজভাবে উপস্থাপন করা  
-• শিশু থেকে বয়স্ক—সকলের জন্য উপযোগী করা  
-• কুরআন ও সহিহ সুন্নাহর আলোকে জীবন গড়ার অনুপ্রেরণা দেওয়া  
-
-আল্লাহ তাআলার দরবারে দোয়া—
-হে আল্লাহ! এই ক্ষুদ্র প্রচেষ্টাকে কবুল করুন।  
-হে আল্লাহ! এটিকে আমাদের জন্য সদকায়ে জারিয়া বানিয়ে দিন। আমিন।
-
-—
-<b>মাওলানা রুহুল আমীন</b>  
-<b>ভাইস প্রিন্সিপাল</b>: গয়েশপুর জামিয়া হাসানিয়া মমতাজুল উলূম কওমী মাদরাসা ও এতিমখানা  
-<b>ইমাম ও খতিব</b>: মুদাফর্দি উত্তর পাড়া জামে মসজিদ
-</div>
-
-<div id="c1">
-<h2>অধ্যায়–১: মুসলমানের পূর্ণাঙ্গ ইসলামিক জীবনব্যবস্থা</h2>
-
-অধ্যায়: একজন মুসলমানের পূর্ণাঙ্গ ইসলামিক জীবনব্যবস্থা
-
-ভূমিকা
-ইসলাম কেবল কিছু ইবাদতের নাম নয়; বরং এটি একটি পরিপূর্ণ জীবনব্যবস্থা। জন্ম থেকে মৃত্যু পর্যন্ত একজন মুসলমান কীভাবে জীবনযাপন করবে—তার সম্পূর্ণ দিকনির্দেশনা ইসলাম প্রদান করেছে। একজন প্রকৃত মুসলমানের লক্ষ্য হলো আল্লাহর সন্তুষ্টি অর্জন করে দুনিয়া ও আখিরাতে সফলতা লাভ করা।
-
-ঈমান: ইসলামী জীবনের ভিত্তি
-ইসলামী জীবন শুরু হয় ঈমান দিয়ে। ঈমান ছাড়া কোনো আমলই গ্রহণযোগ্য নয়।
-
-রাসূলুল্লাহ ﷺ বলেন:
-«الإِيمَانُ أَنْ تُؤْمِنَ بِاللَّهِ، وَمَلَائِكَتِهِ، وَكُتُبِهِ، وَرُسُلِهِ، وَالْيَوْمِ الْآخِرِ، وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ»
-“ঈমান হলো—আল্লাহ, তাঁর ফেরেশতা, তাঁর কিতাবসমূহ, তাঁর রাসূলগণ, আখিরাত এবং তাকদিরের ভালো-মন্দে বিশ্বাস করা।”
-(সহিহ মুসলিম)
-
-ঈমানের দাবি হলো আল্লাহর আদেশ মান্য করা এবং নিষেধ থেকে বিরত থাকা।
-
-নামাজ: ইসলামী জীবনের মেরুদণ্ড
-নামাজ হলো ইসলামী জীবনের প্রধান স্তম্ভ ও দৈনন্দিন ইবাদতের কেন্দ্রবিন্দু।
-
-আল্লাহ তাআলা বলেন:
-﴿إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا﴾
-“নিশ্চয়ই নামাজ মুমিনদের উপর নির্দিষ্ট সময়ে ফরজ।”
-(সূরা আন-নিসা: ১০৩)
-
-নিয়মিত নামাজ একজন মুসলমানকে গুনাহ থেকে রক্ষা করে এবং আল্লাহর নৈকট্য দান করে।
-
-কুরআন: জীবন পরিচালনার সংবিধান
-কুরআন হলো আল্লাহর নাজিলকৃত সর্বশেষ গ্রন্থ, যা মানুষের জন্য পূর্ণাঙ্গ হিদায়াত।
-
-আল্লাহ তাআলা বলেন:
-﴿إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾
-“নিশ্চয়ই এই কুরআন সর্বাধিক সঠিক পথে পথনির্দেশ করে।”
-(সূরা আল-ইসরা: ৯)
-
-একজন মুসলমানের উচিত নিয়মিত কুরআন তিলাওয়াত করা, অর্থ বোঝা এবং সে অনুযায়ী জীবন পরিচালনা করা।
-
-রাসূল ﷺ–এর সুন্নাহ অনুসরণ
-রাসূলুল্লাহ ﷺ–এর জীবনই একজন মুসলমানের জন্য সর্বোত্তম আদর্শ।
-
-আল্লাহ তাআলা বলেন:
-﴿لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ﴾
-“নিশ্চয়ই রাসূলুল্লাহ ﷺ–এর মধ্যে তোমাদের জন্য উত্তম আদর্শ রয়েছে।”
-(সূরা আল-আহযাব: ২১)
-
-ইবাদত, আচার-আচরণ, লেনদেন ও পারিবারিক জীবনে সুন্নাহ অনুসরণ করা ঈমানের দাবি।
-
-হালাল উপার্জন ও হারাম বর্জন
-ইসলাম হালাল উপার্জনের নির্দেশ দেয় এবং হারাম থেকে কঠোরভাবে নিষেধ করে।
-
-রাসূলুল্লাহ ﷺ বলেন:
-«إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا»
-“নিশ্চয়ই আল্লাহ পবিত্র, তিনি কেবল পবিত্র জিনিসই গ্রহণ করেন।”
-(সহিহ মুসলিম)
-
-হালাল রিজিক একজন মুসলমানের দোয়া কবুলের অন্যতম শর্ত।
-
-উত্তম চরিত্র ও আখলাক
-ইসলাম চরিত্র গঠনের উপর বিশেষ গুরুত্ব দিয়েছে।
-
-রাসূলুল্লাহ ﷺ বলেন:
-«إِنَّمَا بُعِثْتُ لِأُتَمِّمَ مَكَارِمَ الْأَخْلَاقِ»
-“আমি প্রেরিত হয়েছি উত্তম চরিত্রকে পরিপূর্ণ করার জন্য।”
-(মুসনাদ আহমাদ)
-
-সত্যবাদিতা, আমানতদারি, ধৈর্য, ক্ষমাশীলতা ও নম্রতা একজন মুসলমানের অপরিহার্য গুণ।
-
-পারিবারিক ও সামাজিক দায়িত্ব
-একজন মুসলমান শুধু নিজের ইবাদতেই সীমাবদ্ধ নয়; পরিবার ও সমাজের প্রতিও তার দায়িত্ব রয়েছে।
-
-আল্লাহ তাআলা বলেন:
-﴿وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ﴾
-“তোমরা স্ত্রীদের সঙ্গে উত্তম আচরণ করো।”
-(সূরা আন-নিসা: ১৯)
-
-পিতা-মাতা, আত্মীয়-স্বজন, প্রতিবেশী ও সমাজের প্রতি দায়িত্ব পালন করা ঈমানের অংশ।
-
-আখিরাতের প্রস্তুতি
-দুনিয়া হলো পরীক্ষার স্থান, আর আখিরাত হলো চিরস্থায়ী আবাস।
-
-আল্লাহ তাআলা বলেন:
-﴿وَإِنَّ الدَّارَ الْآخِرَةَ لَهِيَ الْحَيَوَانُ﴾
-“নিশ্চয়ই আখিরাতের জীবনই প্রকৃত জীবন।”
-(সূরা আল-আনকাবূত: ৬৪)
-
-একজন মুসলমানের উচিত সব কাজে আখিরাতকে সামনে রেখে জীবন পরিচালনা করা।
-
-উপসংহার
-ইসলাম একটি ভারসাম্যপূর্ণ, সুন্দর ও কল্যাণময় জীবনব্যবস্থা। ঈমান, ইবাদত, চরিত্র, পরিবার, সমাজ ও রাষ্ট্র—সব ক্ষেত্রে ইসলামের নির্দেশনা অনুসরণ করলে একজন মুসলমান দুনিয়াতে শান্তি এবং আখিরাতে মুক্তি লাভ করতে পারে। অতএব, আমাদের উচিত ইসলামের আলোকে নিজের জীবন গড়ে তোলা এবং অন্যদেরও সেই পথে আহ্বান করা।
-</div>
-
-<div id="c2">
-<h2>অধ্যায়–২: ঈমান ও আকিদা</h2>
-
-অধ্যায়–২: ঈমান ও আকিদা
-
-
-
-════════════════════════════
-ভূমিকা
-════════════════════════════
-
-ঈমান ও আকিদা হলো একজন মুসলমানের দ্বীনি জীবনের মূল ভিত্তি। মানুষের দেহ যেমন প্রাণ ছাড়া অচল, তেমনি বিশুদ্ধ ঈমান ছাড়া সব আমল নিষ্ফল। নামাজ, রোজা, যাকাত ও হজ—সব ইবাদতের মূল শর্ত হলো সহিহ ঈমান। ঈমান সঠিক না হলে কোনো আমল আল্লাহ তাআলার কাছে কবুল হয় না।
-
-════════════════════════════
-ঈমানের অর্থ ও সংজ্ঞা
-════════════════════════════
-
-ঈমান শব্দের অর্থ বিশ্বাস করা, দৃঢ়ভাবে মেনে নেওয়া।
-
-শরীয়তের পরিভাষায়—
-ঈমান হলো: অন্তরে বিশ্বাস করা, মুখে স্বীকার করা এবং কাজে বাস্তবায়ন করা।
-
-আল্লাহ তাআলা বলেন:
-﴿إِلَّا مَن شَهِدَ بِالْحَقِّ وَهُمْ يَعْلَمُونَ﴾  
-“যারা জেনে–বুঝে সত্যের সাক্ষ্য দেয়।”
-(সূরা যুখরুফ: ৮৬)
-
-রাসূলুল্লাহ ﷺ বলেন:
-«الإِيمَانُ قَوْلٌ وَعَمَلٌ»  
-“ঈমান হলো কথা ও কাজ—উভয়ই।”
-
-════════════════════════════
-ঈমান বৃদ্ধি ও হ্রাস পায়
-════════════════════════════
-
-আল্লাহ তাআলা বলেন:
-﴿لِيَزْدَادُوا إِيمَانًا مَّعَ إِيمَانِهِمْ﴾  
-“যাতে তারা তাদের ঈমানের সঙ্গে ঈমান বৃদ্ধি করতে পারে।”
-(সূরা আল-ফাতহ: ৪)
-
-════════════════════════════
-ঈমানের ছয়টি মূল স্তম্ভ
-════════════════════════════
-
-রাসূলুল্লাহ ﷺ বলেন:
-«أَنْ تُؤْمِنَ بِاللَّهِ، وَمَلَائِكَتِهِ، وَكُتُبِهِ، وَرُسُلِهِ، وَالْيَوْمِ الْآخِرِ، وَتُؤْمِنَ بِالْقَدَرِ خَيْرِهِ وَشَرِّهِ»  
-(সহিহ মুসলিম)
-
-════════════════════════════
-১. আল্লাহর উপর ঈমান (তাওহীদ)
-════════════════════════════
-
-আল্লাহ তাআলা বলেন:
-﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾  
-“বলুন, তিনি আল্লাহ—এক।”
-(সূরা আল-ইখলাস: ১)
-
-আল্লাহ তাআলা আরও বলেন:
-﴿لَيْسَ كَمِثْلِهِ شَيْءٌ﴾  
-“তাঁর মতো কিছুই নেই।”
-(সূরা আশ-শূরা: ১১)
-
-════════════════════════════
-২. ফেরেশতাদের উপর ঈমান
-════════════════════════════
-
-আল্লাহ তাআলা বলেন:
-﴿لَا يَعْصُونَ اللَّهَ مَا أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ﴾  
-“তারা আল্লাহর আদেশ অমান্য করে না; বরং যা আদেশ করা হয় তাই পালন করে।”
-(সূরা আত-তাহরীম: ৬)
-
-════════════════════════════
-৩. কিতাবসমূহের উপর ঈমান
-════════════════════════════
-
-আল্লাহ তাআলা বলেন:
-﴿ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾  
-“এই কিতাবে কোনো সন্দেহ নেই।”
-(সূরা আল-বাকারা: ২)
-
-════════════════════════════
-৪. রাসূলদের উপর ঈমান
-════════════════════════════
-
-আল্লাহ তাআলা বলেন:
-﴿مُّحَمَّدٌ رَّسُولُ اللَّهِ وَخَاتَمَ النَّبِيِّينَ﴾  
-“মুহাম্মদ ﷺ আল্লাহর রাসূল এবং শেষ নবী।”
-(সূরা আল-আহযাব: ৪০)
-
-════════════════════════════
-৫. আখিরাতের উপর ঈমান
-════════════════════════════
-
-আল্লাহ তাআলা বলেন:
-﴿كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ﴾  
-“প্রত্যেক প্রাণী মৃত্যুর স্বাদ গ্রহণ করবে।”
-(সূরা আলে ইমরান: ১৮৫)
-
-════════════════════════════
-৬. তাকদিরের উপর ঈমান
-════════════════════════════
-
-আল্লাহ তাআলা বলেন:
-﴿إِنَّا كُلَّ شَيْءٍ خَلَقْنَاهُ بِقَدَرٍ﴾  
-“নিশ্চয়ই আমি সবকিছু সৃষ্টি করেছি নির্ধারিত পরিমাণে।”
-(সূরা আল-ক্বামার: ৪৯)
-
-════════════════════════════
-শিরক ও কুফর থেকে বেঁচে থাকা
-════════════════════════════
-
-আল্লাহ তাআলা বলেন:
-﴿إِنَّ اللَّهَ لَا يَغْفِرُ أَنْ يُشْرَكَ بِهِ﴾  
-“নিশ্চয়ই আল্লাহ তাঁর সঙ্গে শিরক করাকে ক্ষমা করেন না।”
-(সূরা আন-নিসা: ৪৮)
-
-════════════════════════════
-উপসংহার
-════════════════════════════
-
-বিশুদ্ধ ঈমান ও সহিহ আকিদাই একজন মুসলমানের প্রকৃত সম্পদ। ঈমান ঠিক থাকলে জীবন সঠিক পথে পরিচালিত হয়। তাই ঈমান শেখা, রক্ষা করা এবং তার উপর আমল করাই একজন মুসলমানের প্রধান দায়িত্ব।
-
-আল্লাহ তাআলা আমাদের সবাইকে বিশুদ্ধ ঈমানের উপর জীবন ও মৃত্যু দান করুন। আমিন।
-</div>
-
+<div class="footer">
+  মাদ্রাসা হিসাব ব্যবস্থাপনা সফটওয়্যার কর্তৃক স্বয়ংক্রিয়ভাবে তৈরিকৃত প্রিন্ট কপি — সর্বস্বত্ব সংরক্ষিত।
 </div>
 
 </body>
